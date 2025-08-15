@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GentleCare Clean — ผู้ช่วยขายผลิตภัณฑ์ทำความสะอาดผิวกายผู้หญิง</title>
+  <meta name="description" content="เว็บแอปผู้ช่วยขายผลิตภัณฑ์ทำความสะอาดผิวกายผู้หญิง ค้นหา-กรอง-ตระกร้า LocalStorage ดีไซน์อ่อนโยน ใช้งานง่ายในไฟล์เดียว" />
+  <style>
+    :root{
+      --bg: #fff9fb;
+      --card:#ffffff;
+      --ink:#2f2a2c;
+      --muted:#6d5f64;
+      --brand:#ff7fb0;        /* ชมพูนมสตรอว์เบอร์รี */
+      --brand-2:#a06bff;      /* ม่วงลาเวนเดอร์ */
+      --accent:#00b8a9;       /* มิ้นต์ */
+      --line:#f1e6ea;
+      --ok:#22c55e;
+      --warn:#f97316;
+      --danger:#ef4444;
+      --shadow: 0 6px 24px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans Thai",sans-serif}
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    header.app{
+      position:sticky;top:0;z-index:30;background:linear-gradient(180deg, rgba(255,249,251,.98), rgba(255,249,251,.85) 70%, transparent);
+      backdrop-filter:saturate(1.2) blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;padding:18px 24px 8px 24px
+    }
+    .logo{width:40px;height:40px;border-radius:12px;background:
+      conic-gradient(from 220deg,var(--brand),var(--brand-2),var(--accent),var(--brand));
+      position:relative;box-shadow: var(--shadow)}
+    .logo::after{content:"";position:absolute;inset:6px;border-radius:10px;background:#fff8fb}
+    h1{font-size:20px;margin:0}
+    .tagline{font-size:13px;color:var(--muted)}
+    .controls{
+      display:grid;grid-template-columns:1.2fr .8fr .8fr auto auto;gap:12px;
+      padding:12px 24px 18px 24px
+    }
+    .control{
+      background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+      display:flex;align-items:center;padding:10px 12px;gap:8px
+    }
+    .control input[type="search"], .control input[type="text"], .control select{
+      border:none;outline:none;background:transparent;flex:1;font-size:14px
+    }
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);font-size:13px}
+    .chip[data-live]{display:inline-flex;align-items:center;gap:8px}
+    .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+    .btn{
+      border:none;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;
+      padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)
+    }
+    .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .btn.ghost{background:transparent;color:var(--ink);border:1px dashed var(--line)}
+    .btn:active{transform:translateY(1px)}
+    main{padding:12px 24px}
+    .filters{
+      display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px
+    }
+    .filters .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+    .filters .pill.active{background:linear-gradient(135deg, #fff, #fef3f7);border-color:#f8cfe0}
+    .grid{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:14px
+    }
+    .card{
+      grid-column: span 3; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+      box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; transition:transform .08s ease
+    }
+    .card:hover{transform:translateY(-2px)}
+    .img{
+      position:relative;height:160px;background:
+        radial-gradient(60% 90% at 20% 10%, #fff, #fff0),
+        radial-gradient(80% 120% at 80% 0%, #fff, #fff0),
+        linear-gradient(145deg, var(--swatch,#ffe3ee), #ffffff 80%);
+      display:flex;align-items:center;justify-content:center
+    }
+    .img .bottle{
+      width:76px;height:120px;border-radius:18px 18px 12px 12px;background:#fff;box-shadow: inset 0 -8px 24px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+      position:relative
+    }
+    .img .bottle::before{content:"";position:absolute;inset:8px;border-radius:12px;background:var(--swatch,#ffe3ee)}
+    .badge{
+      position:absolute;top:10px;left:10px;background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;box-shadow:var(--shadow)
+    }
+    .fav{
+      position:absolute;top:10px;right:10px;background:#fff;border:1px solid var(--line);width:36px;height:36px;border-radius:50%;
+      display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)
+    }
+    .body{padding:12px}
+    .name{font-weight:700;line-height:1.3}
+    .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+    .price{font-weight:800;font-size:18px}
+    .strike{color:#b7a8ad;text-decoration:line-through;font-weight:500;margin-left:6px}
+    .rating{font-size:12px;color:#b692a1}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .qty{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .qty button{border:none;background:#fff;padding:6px 10px;font-size:16px}
+    .qty input{width:40px;text-align:center;border:none;outline:none}
+    .add{flex:1}
+    .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;background:#fff;padding:24px;text-align:center;color:var(--muted)}
+    /* Cart drawer */
+    .cart-fab{
+      position:fixed;right:16px;bottom:16px;z-index:50;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+      border:none;border-radius:999px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-weight:700
+    }
+    .cart-drawer{
+      position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#fff;border-left:1px solid var(--line);
+      transform:translateX(105%);transition:transform .2s ease;z-index:60;display:flex;flex-direction:column
+    }
+    .cart-drawer.open{transform:none}
+    .cart-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .cart-list{flex:1;overflow:auto;padding:12px}
+    .cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+    .cart-thumb{width:56px;height:56px;border-radius:10px;background:linear-gradient(145deg, var(--swatch,#ffe3ee), #fff)}
+    .cart-name{font-weight:600}
+    .cart-controls{display:flex;align-items:center;gap:8px}
+    .cart-summary{padding:14px;border-top:1px solid var(--line);background:#fff9fb;display:grid;gap:8px}
+    .row{display:flex;justify-content:space-between;font-size:14px}
+    .total{font-weight:800;font-size:18px}
+    .promo{display:flex;gap:8px}
+    .promo input{flex:1}
+    .notice{font-size:12px;color:var(--muted)}
+    /* Modal (Quiz & Details) */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.28);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
+    .modal.open{display:flex}
+    .dialog{width:min(720px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    .dialog header{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .dialog .content{padding:16px;max-height:70vh;overflow:auto}
+    .quiz-q{margin-bottom:16px}
+    .quiz-q h4{margin:0 0 8px 0}
+    .opt{display:flex;flex-wrap:wrap;gap:8px}
+    .opt label{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;cursor:pointer}
+    .opt input{display:none}
+    .opt input:checked + span{background:linear-gradient(135deg,#fff,#fef3f7);border-color:#f8cfe0}
+    details{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+    summary{cursor:pointer;font-weight:600}
+    footer.app{padding:24px;color:var(--muted);text-align:center}
+    /* Responsive */
+    @media (max-width:1100px){
+      .card{grid-column: span 4}
+      .controls{grid-template-columns:1fr 1fr 1fr auto auto}
+    }
+    @media (max-width:800px){
+      .controls{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+      .card{grid-column: span 6}
+      .filters{gap:6px}
+    }
+    @media (max-width:560px){
+      .card{grid-column:1/-1}
+      .brand{padding:14px 16px 8px}
+      .controls{padding:8px 16px 12px}
+      main{padding:8px 16px}
+    }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1 id="store-name">GentleCare Clean</h1>
+        <div class="tagline">ผู้ช่วยเลือก &amp; ช้อปผลิตภัณฑ์ทำความสะอาดผิวกายผู้หญิง</div>
+      </div>
+    </div>
+    <div class="controls" role="region" aria-label="ตัวควบคุมการค้นหาและกรอง">
+      <div class="control" title="ค้นหาชื่อสินค้า/แท็ก">
+        🔎 <input id="q" type="search" placeholder="ค้นหา: เช่น pH 5.5, ไม่มีน้ำหอม, อ่อนโยนมาก..." />
+      </div>
+      <div class="control" title="หมวดหมู่">
+        🗂️
+        <select id="cat">
+          <option value="">ทุกหมวด</option>
+          <option>เจลอาบน้ำ</option>
+          <option>สบู่ก้อน</option>
+          <option>สครับผิวกาย</option>
+          <option>ออยล์อาบน้ำ</option>
+          <option>โฟมทำความสะอาดจุดซ่อนเร้น</option>
+        </select>
+      </div>
+      <div class="control" title="จัดเรียง">
+        ↕️
+        <select id="sort">
+          <option value="recommend">แนะนำ</option>
+          <option value="price-asc">ราคาต่ำ → สูง</option>
+          <option value="price-desc">ราคาสูง → ต่ำ</option>
+          <option value="sold-desc">ขายดี</option>
+          <option value="new">ใหม่ล่าสุด</option>
+        </select>
+      </div>
+      <button class="btn secondary" id="btn-quiz" aria-haspopup="dialog">🧪 ช่วยเลือกให้</button>
+      <span class="chip" data-live><span class="dot"></span> สต็อกพร้อมขาย</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filters" aria-label="ฟิลเตอร์ด่วน">
+      <button class="pill" data-tag="ผิวแพ้ง่าย">ผิวแพ้ง่าย</button>
+      <button class="pill" data-tag="ไม่มีน้ำหอม">ไม่มีน้ำหอม</button>
+      <button class="pill" data-tag="ปราศจากซัลเฟต">ปราศจากซัลเฟต</button>
+      <button class="pill" data-tag="pH 5.5">pH 5.5</button>
+      <button class="pill" data-tag="ดอกไม้">กลิ่นดอกไม้</button>
+      <button class="pill" data-tag="ผลไม้">กลิ่นผลไม้</button>
+      <button class="pill" data-tag="สมุนไพร">สมุนไพร</button>
+      <button class="pill" data-tag="วีแกน">วีแกน</button>
+    </div>
+
+    <div class="control" style="margin-bottom:12px;gap:12px">
+      💸 ช่วงราคา (บาท): 
+      ขั้นต่ำ <input id="minP" type="number" min="0" step="10" style="width:90px" placeholder="0" />
+      สูงสุด <input id="maxP" type="number" min="0" step="10" style="width:90px" placeholder="900" />
+      <button class="btn ghost" id="clear">ล้างตัวกรอง</button>
+      <span class="notice">ใช้โค้ด <b>CLEAN10</b> ลด 10% เมื่อสั่งครบ 500 บาท</span>
+    </div>
+
+    <section id="products" class="grid" aria-live="polite"></section>
+    <div id="empty" class="empty" hidden>ไม่พบสินค้าที่ตรงกับตัวกรอง ลองล้างตัวกรองหรือเปลี่ยนคำค้นหา</div>
+  </main>
+
+  <button class="cart-fab" id="open-cart" aria-haspopup="dialog">🛒 ตะกร้า <span id="cart-count" class="chip" style="background:#fff;color:#000">0</span></button>
+
+  <aside class="cart-drawer" id="cart" role="dialog" aria-modal="true" aria-label="ตะกร้าสินค้า">
+    <div class="cart-head">
+      <strong>ตะกร้าสินค้า</strong>
+      <button class="btn secondary" id="close-cart">ปิด</button>
+    </div>
+    <div class="cart-list" id="cart-list"></div>
+    <div class="cart-summary">
+      <div class="promo">
+        <input id="promo" placeholder="ใส่โค้ดส่วนลด เช่น CLEAN10" />
+        <button class="btn secondary" id="apply-promo">ใช้โค้ด</button>
+      </div>
+      <div class="row"><span>ยอดรวมสินค้า</span><span id="sum">฿0</span></div>
+      <div class="row"><span>ส่วนลด</span><span id="disc">-฿0</span></div>
+      <div class="row"><span>ค่าจัดส่ง (ประมาณ)</span><span id="ship">฿0</span></div>
+      <div class="row total"><span>รวมสุทธิ</span><span id="grand">฿0</span></div>
+      <button class="btn" id="checkout">ชำระเงิน</button>
+      <div class="notice">ราคาสินค้าในหน้านี้เป็นตัวอย่างสำหรับเดโมเท่านั้น</div>
+    </div>
+  </aside>
+
+  <!-- Modal: Quiz -->
+  <div class="modal" id="quiz">
+    <div class="dialog" role="dialog" aria-labelledby="quiz-title">
+      <header>
+        <strong id="quiz-title">🧪 ช่วยเลือกสินค้าที่เหมาะกับคุณ</strong>
+        <button class="btn secondary" data-close="#quiz">ปิด</button>
+      </header>
+      <div class="content">
+        <div class="quiz-q">
+          <h4>1) สภาพผิว</h4>
+          <div class="opt" id="q-skin">
+            <label><input type="radio" name="skin" value="ผิวแห้ง"><span>ผิวแห้ง</span></label>
+            <label><input type="radio" name="skin" value="ผิวมัน"><span>ผิวมัน</span></label>
+            <label><input type="radio" name="skin" value="ผิวผสม"><span>ผิวผสม</span></label>
+            <label><input type="radio" name="skin" value="ผิวแพ้ง่าย"><span>ผิวแพ้ง่าย</span></label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <h4>2) กลิ่นที่ชอบ</h4>
+          <div class="opt" id="q-scent">
+            <label><input type="radio" name="scent" value="ดอกไม้"><span>ดอกไม้</span></label>
+            <label><input type="radio" name="scent" value="ผลไม้"><span>ผลไม้</span></label>
+            <label><input type="radio" name="scent" value="สมุนไพร"><span>สมุนไพร</span></label>
+            <label><input type="radio" name="scent" value="ไม่มีน้ำหอม"><span>ไม่มีน้ำหอม</span></label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <h4>3) ให้ความสำคัญกับ</h4>
+          <div class="opt" id="q-focus">
+            <label><input type="radio" name="focus" value="อ่อนโยน"><span>อ่อนโยน/ระคายเคืองน้อย</span></label>
+            <label><input type="radio" name="focus" value="ชุ่มชื้น"><span>ชุ่มชื้น</span></label>
+            <label><input type="radio" name="focus" value="ควบคุมกลิ่น"><span>ควบคุมกลิ่น</span></label>
+            <label><input type="radio" name="focus" value="ผิวใส"><span>ผิวใสเรียบเนียน</span></label>
+          </div>
+        </div>
+        <button class="btn" id="quiz-go">ดูคำแนะนำ</button>
+        <div id="quiz-result" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Details -->
+  <div class="modal" id="details">
+    <div class="dialog" role="dialog" aria-labelledby="details-title">
+      <header>
+        <strong id="details-title">รายละเอียดสินค้า</strong>
+        <button class="btn secondary" data-close="#details">ปิด</button>
+      </header>
+      <div class="content" id="details-body"></div>
+    </div>
+  </div>
+
+  <footer class="app">
+    <details>
+      <summary>คำถามพบบ่อย (FAQ)</summary>
+      <ul>
+        <li>ราคาที่แสดงเป็นตัวอย่างสำหรับเดโม คุณสามารถแก้ไขข้อมูลสินค้า/ราคาได้ในโค้ด</li>
+        <li>ตะกร้าสินค้าถูกเก็บในเบราว์เซอร์ของคุณ (LocalStorage) ปลอดภัยและรวดเร็ว</li>
+        <li>รองรับมือถือ 100% และปรับขนาดอัตโนมัติ</li>
+      </ul>
+    </details>
+    <div style="margin-top:12px">© <span id="year"></span> <span id="store-name-foot">GentleCare Clean</span>. สร้างด้วยความใส่ใจ 💗</div>
+  </footer>
+
+  <script>
+    // ====== CONFIG ======
+    const STORE_NAME = "GentleCare Clean";
+    const SHIPPING_THRESHOLD = 699; // ส่งฟรีเมื่อครบ
+    const SHIPPING_FEE = 40;
+    const PROMO_CODE = "CLEAN10";
+    const PROMO_OFF = 0.10;
+
+    // ====== DATA (แก้ไข/เพิ่มได้ตามต้องการ) ======
+    const PRODUCTS = [
+      {id:"gc-01", name:"โฟมทำความสะอาดจุดซ่อนเร้น pH 5.5", category:"โฟมทำความสะอาดจุดซ่อนเร้น",
+        price:199, volume_ml:150, ph:5.5, sold:923, rating:4.8, isNew:true,
+        skin:["ผิวแพ้ง่าย","ผิวผสม","ผิวแห้ง"], scent:"ไม่มีน้ำหอม",
+        features:["pH-balanced","ปราศจากซัลเฟต","ไม่ทดลองกับสัตว์","ผ่านการทดสอบแพทย์ผิวหนัง"],
+        focus:["อ่อนโยน","ควบคุมกลิ่น"], tags:["pH 5.5","Fragrance-free","อ่อนโยนมาก"],
+        swatch:"#ffe3ee",
+        desc:"สูตรอ่อนโยนเป็นพิเศษ ปราศจากน้ำหอมและสี pH 5.5 ช่วยคงสมดุลจุดซ่อนเร้น เหมาะกับผิวแพ้ง่าย"},
+      {id:"gc-02", name:"เจลอาบน้ำ ดอกพีโอนี Moisture Lock", category:"เจลอาบน้ำ",
+        price:259, volume_ml:450, ph:6, sold:1201, rating:4.7, isNew:false,
+        skin:["ผิวแห้ง","ผิวผสม"], scent:"ดอกไม้",
+        features:["ปราศจากซัลเฟต","วีแกน"],
+        focus:["ชุ่มชื้น"], tags:["ดอกไม้","ชุ่มชื้น","ไม่มี SLS/SLES"], swatch:"#ffe6f7",
+        desc:"มอยส์เจอร์เจลหอมละมุนกลิ่นพีโอนี ผสานเซราไมด์ช่วยกักเก็บความชุ่มชื้นยาวนาน"},
+      {id:"gc-03", name:"สบู่ก้อน ใสสะอาด Tea Tree", category:"สบู่ก้อน",
+        price:89, volume_ml:100, ph:9, sold:3250, rating:4.5, isNew:false,
+        skin:["ผิวมัน","ผิวผสม"], scent:"สมุนไพร",
+        features:["ไม่ทดลองกับสัตว์"],
+        focus:["ผิวใส"], tags:["สมุนไพร","ทีทรี","ราคาประหยัด"], swatch:"#e5fff8",
+        desc:"สบู่ทีทรีช่วยให้ผิวสะอาด รู้สึกสดชื่น เหมาะกับผู้ที่ชอบความสะอาดล้ำลึก"},
+      {id:"gc-04", name:"สครับผิวกาย น้ำตาลทราย & วานิลลา", category:"สครับผิวกาย",
+        price:329, volume_ml:200, ph:6, sold:478, rating:4.6, isNew:true,
+        skin:["ผิวแห้ง","ผิวผสม"], scent:"ผลไม้",
+        features:["ไม่ทดลองกับสัตว์"],
+        focus:["ผิวใส"], tags:["ผลไม้","ผิวเนียน","สครับหอม"], swatch:"#fff2dd",
+        desc:"สครับเม็ดละเอียดผสมน้ำมันอัลมอนด์ ช่วยผลัดเซลล์ผิวอย่างอ่อนโยน ผิวเนียนลื่น"},
+      {id:"gc-05", name:"ออยล์อาบน้ำ Comfort Calm", category:"ออยล์อาบน้ำ",
+        price:449, volume_ml:300, ph:5.8, sold:213, rating:4.9, isNew:false,
+        skin:["ผิวแห้ง","ผิวแพ้ง่าย"], scent:"ดอกไม้",
+        features:["ปราศจากซัลเฟต","ไม่ทดลองกับสัตว์"],
+        focus:["ชุ่มชื้น","อ่อนโยน"], tags:["ออยล์บาธ","ชุ่มชื้นขั้นสุด"], swatch:"#fff4e8",
+        desc:"ออยล์อาบน้ำเปลี่ยนเป็นน้ำนมเมื่อสัมผัสน้ำ ช่วยคืนความชุ่มชื้นตั้งแต่ขั้นตอนทำความสะอาด"},
+      {id:"gc-06", name:"เจลอาบน้ำ Citrus Fresh", category:"เจลอาบน้ำ",
+        price:189, volume_ml:500, ph:6.2, sold:1987, rating:4.3, isNew:false,
+        skin:["ผิวผสม","ผิวมัน"], scent:"ผลไม้",
+        features:["วีแกน"],
+        focus:["ควบคุมกลิ่น"], tags:["ผลไม้","ซิตรัส","สดชื่น"], swatch:"#eaffff",
+        desc:"กลิ่นซิตรัสสดชื่น ช่วยลดกลิ่นอับหลังออกกำลังกาย รู้สึกเฟรชตลอดวัน"},
+      {id:"gc-07", name:"เจลอาบน้ำ Gentle Lavender", category:"เจลอาบน้ำ",
+        price:219, volume_ml:450, ph:6, sold:1540, rating:4.6, isNew:false,
+        skin:["ผิวแพ้ง่าย","ผิวแห้ง"], scent:"ดอกไม้",
+        features:["ปราศจากซัลเฟต","วีแกน","ไม่ทดลองกับสัตว์"],
+        focus:["อ่อนโยน","ชุ่มชื้น"], tags:["ลาเวนเดอร์","ผ่อนคลาย"], swatch:"#efe6ff",
+        desc:"ลาเวนเดอร์หอมละมุน ช่วยผ่อนคลายระหว่างอาบน้ำ พร้อมสารทำความสะอาดอ่อนโยน"},
+      {id:"gc-08", name:"Intimate Wash Herbal Fresh", category:"โฟมทำความสะอาดจุดซ่อนเร้น",
+        price:169, volume_ml:120, ph:4.8, sold:876, rating:4.4, isNew:false,
+        skin:["ผิวผสม","ผิวมัน"], scent:"สมุนไพร",
+        features:["pH-balanced"], focus:["ควบคุมกลิ่น","อ่อนโยน"], tags:["pH 4.8","สมุนไพร"], swatch:"#e6fff2",
+        desc:"สมุนไพรอ่อนโยนกลิ่นเฟรช รู้สึกมั่นใจยาวนานด้วย pH ที่เหมาะสม"},
+      {id:"gc-09", name:"สบู่ก้อน Oatmilk Soothing", category:"สบู่ก้อน",
+        price:99, volume_ml:120, ph:7, sold:1332, rating:4.7, isNew:true,
+        skin:["ผิวแพ้ง่าย","ผิวแห้ง"], scent:"ไม่มีน้ำหอม",
+        features:["ไม่ทดลองกับสัตว์"], focus:["อ่อนโยน"], tags:["โอ๊ต","Fragrance-free"], swatch:"#fff9e6",
+        desc:"โอ๊ตมิลค์ปลอบประโลมผิว ลดการระคายเคือง เหมาะกับผู้ที่แพ้ง่ายและเด็กโต"},
+      {id:"gc-10", name:"สครับผิวกาย Berry Glow", category:"สครับผิวกาย",
+        price:299, volume_ml:220, ph:6, sold:610, rating:4.5, isNew:false,
+        skin:["ผิวผสม","ผิวมัน"], scent:"ผลไม้",
+        features:["วีแกน"], focus:["ผิวใส"], tags:["เบอร์รี","ผิวโกลว์"], swatch:"#ffe6f1",
+        desc:"เบอร์รีเข้มข้น กลิ่นหอมผลไม้ สดใส พร้อมผิวโกลว์หลังล้างออก"},
+      {id:"gc-11", name:"ออยล์อาบน้ำ Ultra Silk", category:"ออยล์อาบน้ำ",
+        price:499, volume_ml:280, ph:5.6, sold:142, rating:4.8, isNew:true,
+        skin:["ผิวแห้ง","ผิวแพ้ง่าย"], scent:"ไม่มีน้ำหอม",
+        features:["ปราศจากซัลเฟต","ไม่ทดลองกับสัตว์"], focus:["ชุ่มชื้น","อ่อนโยน"], tags:["ไม่มีน้ำหอม","เนียนนุ่ม"], swatch:"#fff3f9",
+        desc:"สำหรับผิวบอบบางพิเศษ ไม่มีน้ำหอม เนียนนุ่มทันทีหลังอาบ"},
+      {id:"gc-12", name:"เจลอาบน้ำ Green Tea Balance", category:"เจลอาบน้ำ",
+        price:209, volume_ml:480, ph:6.1, sold:990, rating:4.4, isNew:false,
+        skin:["ผิวมัน","ผิวผสม"], scent:"สมุนไพร",
+        features:["ปราศจากซัลเฟต"], focus:["ควบคุมกลิ่น"], tags:["กรีนที","สมดุลผิว"], swatch:"#eaf7e6",
+        desc:"ชาเขียวสมดุลผิว ลดความมันส่วนเกิน ให้ความรู้สึกสะอาดพอดี"}
+    ];
+
+    // ====== STATE ======
+    const state = {
+      q:"", cat:"", sort:"recommend", minP:null, maxP:null, tags:new Set(),
+      cart: load("gc_cart", {}), fav: load("gc_fav", {})
+    };
+
+    // ====== HELPERS ======
+    function $(sel,root=document){return root.querySelector(sel)}
+    function $all(sel,root=document){return [...root.querySelectorAll(sel)]}
+    function save(key,val){localStorage.setItem(key, JSON.stringify(val))}
+    function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)); return v??fallback}catch{ return fallback}}
+    const fmt = n => "฿"+n.toLocaleString("th-TH");
+    const byId = id => PRODUCTS.find(p=>p.id===id);
+
+    // ====== RENDER PRODUCTS ======
+    function render(){
+      $("#store-name").textContent = STORE_NAME;
+      $("#store-name-foot").textContent = STORE_NAME;
+      $("#year").textContent = new Date().getFullYear();
+
+      const list = filterProducts();
+      const wrap = $("#products");
+      wrap.innerHTML = "";
+      if(list.length===0){ $("#empty").hidden=false; return } else { $("#empty").hidden=true }
+
+      list.forEach(p=>{
+        const soldLabel = p.sold>1500? "ขายดี": p.isNew? "ใหม่": null;
+        const strike = p.price>399? p.price+80 : p.price>250? p.price+40 : null; // ตัวอย่างราคาเดิม
+        const card = document.createElement("article");
+        card.className="card";
+        card.innerHTML = `
+          <div class="img" style="--swatch:${p.swatch}">
+            ${soldLabel? `<span class="badge">${soldLabel}</span>`:""}
+            <button class="fav" aria-label="เพิ่มรายการโปรด" data-fav="${p.id}">${state.fav[p.id]?"💖":"🤍"}</button>
+            <div class="bottle" role="img" aria-label="ภาพขวดสินค้า"></div>
+          </div>
+          <div class="body">
+            <div class="name">${p.name}</div>
+            <div class="meta">
+              <span>${p.category}</span> •
+              <span>${p.volume_ml} ml</span> •
+              <span>${p.scent}</span>
+            </div>
+            <div class="rating">⭐ ${p.rating} · ขายแล้ว ${p.sold.toLocaleString("th-TH")}</div>
+            <div style="margin:8px 0">
+              <span class="price">${fmt(p.price)}</span>
+              ${strike? `<span class="strike">${fmt(strike)}</span>`:""}
+            </div>
+            <div class="actions">
+              <div class="qty" data-qty="${p.id}">
+                <button aria-label="ลดจำนวน">−</button>
+                <input type="text" value="1" inputmode="numeric" aria-label="จำนวน">
+                <button aria-label="เพิ่มจำนวน">＋</button>
+              </div>
+              <button class="btn add" data-add="${p.id}">เพิ่มลงตะกร้า</button>
+            </div>
+            <div class="meta" style="margin-top:10px">
+              ${p.features.slice(0,3).map(f=>`<span class="chip">${f}</span>`).join(" ")}
+              <button class="btn ghost" data-detail="${p.id}" style="margin-left:auto">รายละเอียด</button>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+      bindCards();
+    }
+
+    function filterProducts(){
+      const q = state.q.trim().toLowerCase();
+      let list = PRODUCTS.filter(p=>{
+        const inCat = !state.cat || p.category===state.cat;
+        const inPrice = (state.minP==null || p.price>=state.minP) && (state.maxP==null || p.price<=state.maxP);
+        const inText = !q || [p.name, p.category, p.scent, ...(p.tags||[]), ...(p.features||[])]
+          .join(" ").toLowerCase().includes(q);
+        const hasTags = state.tags.size===0 || [...state.tags].every(t=> 
+          (p.skin||[]).includes(t) || (p.tags||[]).includes(t) || (p.features||[]).includes(t) || p.scent===t
+        );
+        return inCat && inPrice && inText && hasTags;
+      });
+
+      switch(state.sort){
+        case "price-asc": list.sort((a,b)=>a.price-b.price);break;
+        case "price-desc": list.sort((a,b)=>b.price-a.price);break;
+        case "sold-desc": list.sort((a,b)=>b.sold-a.sold);break;
+        case "new": list.sort((a,b)=> (b.isNew?1:0)-(a.isNew?1:0));break;
+        default: // recommend
+          list.sort((a,b)=> (b.rating*100 + b.sold/50 + (b.isNew?10:0)) - (a.rating*100 + a.sold/50 + (a.isNew?10:0)));
+      }
+      return list;
+    }
+
+    function bindCards(){
+      // Favorite
+      $all("[data-fav]").forEach(btn=>{
+        btn.onclick = ()=>{
+          const id = btn.getAttribute("data-fav");
+          state.fav[id] = !state.fav[id];
+          save("gc_fav", state.fav);
+          btn.textContent = state.fav[id]?"💖":"🤍";
+        };
+      });
+      // Qty controls + Add to cart
+      $all("[data-qty]").forEach(box=>{
+        const input = $("input", box);
+        $("button:nth-child(1)", box).onclick = ()=>{ input.value = Math.max(1, (parseInt(input.value)||1)-1) };
+        $("button:nth-child(3)", box).onclick = ()=>{ input.value = (parseInt(input.value)||1)+1 };
+        input.oninput = ()=>{ input.value = input.value.replace(/[^\d]/g,"") || "1" };
+      });
+      $all("[data-add]").forEach(btn=>{
+        btn.onclick = ()=>{
+          const id = btn.getAttribute("data-add");
+          const qty = parseInt($(`[data-qty="${id}"] input`).value)||1;
+          addToCart(id, qty);
+          openCart();
+        };
+      });
+      // Details
+      $all("[data-detail]").forEach(btn=>{
+        btn.onclick = ()=>{
+          const p = byId(btn.getAttribute("data-detail"));
+          $("#details-title").textContent = p.name;
+          $("#details-body").innerHTML = `
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div class="cart-thumb" style="--swatch:${p.swatch};min-width:80px;height:80px;border-radius:12px"></div>
+              <div>
+                <div style="font-weight:700;font-size:18px">${p.name}</div>
+                <div class="meta">${p.category} • ${p.volume_ml} ml • กลิ่น ${p.scent}</div>
+                <div style="margin:8px 0"><span class="price">${fmt(p.price)}</span></div>
+                <p>${p.desc}</p>
+                <div class="meta">ผิวที่เหมาะสม: ${(p.skin||[]).join(", ")} | คุณสมบัติ: ${(p.features||[]).join(", ")}</div>
+                <div class="notice">คำแนะนำทั่วไป: ลองทดสอบการแพ้ (patch test) ก่อนใช้งานจริง หากมีอาการระคายเคืองให้หยุดใช้และปรึกษาผู้เชี่ยวชาญ</div>
+              </div>
+            </div>
+          `;
+          openModal("#details");
+        };
+      });
+    }
+
+    // ====== CART ======
+    function addToCart(id, qty=1){
+      const item = state.cart[id] || {qty:0, price: byId(id).price};
+      item.qty += qty;
+      state.cart[id] = item;
+      save("gc_cart", state.cart);
+      updateCartUI();
+    }
+    function removeFromCart(id){
+      delete state.cart[id];
+      save("gc_cart", state.cart);
+      updateCartUI();
+    }
+    function setQty(id, qty){
+      if(qty<=0){ removeFromCart(id); return }
+      state.cart[id].qty = qty;
+      save("gc_cart", state.cart);
+      updateCartUI();
+    }
+    function cartItems(){
+      return Object.entries(state.cart).map(([id, it])=>({product: byId(id), qty: it.qty, price: it.price}));
+    }
+    function cartTotals(){
+      const items = cartItems();
+      const sum = items.reduce((s,it)=> s + it.price*it.qty, 0);
+      const ship = sum===0 || sum>=SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const promo = ($("#promo").value.trim().toUpperCase()===PROMO_CODE) ? Math.round(sum*PROMO_OFF) : 0;
+      const grand = Math.max(0, sum - promo) + ship;
+      return {sum, ship, promo, grand};
+    }
+    function updateCartUI(){
+      const list = $("#cart-list");
+      const items = cartItems();
+      $("#cart-count").textContent = items.reduce((s,it)=>s+it.qty,0);
+      list.innerHTML = items.map(({product:p, qty})=>`
+        <div class="cart-item">
+          <div class="cart-thumb" style="--swatch:${p.swatch}"></div>
+          <div>
+            <div class="cart-name">${p.name}</div>
+            <div class="meta">${p.category} • ${p.volume_ml} ml</div>
+            <div class="cart-controls">
+              <button class="btn secondary" data-minus="${p.id}">−</button>
+              <input type="text" value="${qty}" data-qty-input="${p.id}" style="width:48px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px">
+              <button class="btn secondary" data-plus="${p.id}">＋</button>
+              <span style="margin-left:auto;font-weight:700">${fmt(p.price*qty)}</span>
+            </div>
+          </div>
+          <button class="btn secondary" data-remove="${p.id}" title="ลบออก">ลบ</button>
+        </div>
+      `).join("") || `<div class="empty">ยังไม่มีสินค้าในตะกร้า</div>`;
+
+      // Bind controls
+      $all("[data-remove]").forEach(b=> b.onclick = ()=> removeFromCart(b.getAttribute("data-remove")));
+      $all("[data-minus]").forEach(b=> b.onclick = ()=>{
+        const id=b.getAttribute("data-minus"); setQty(id, (state.cart[id]?.qty||1)-1);
+      });
+      $all("[data-plus]").forEach(b=> b.onclick = ()=>{
+        const id=b.getAttribute("data-plus"); setQty(id, (state.cart[id]?.qty||0)+1);
+      });
+      $all("[data-qty-input]").forEach(inp=>{
+        inp.oninput = ()=> inp.value = inp.value.replace(/[^\d]/g,"");
+        inp.onchange = ()=>{ const id=inp.getAttribute("data-qty-input"); setQty(id, Math.max(0, parseInt(inp.value||"0"))) }
+      });
+
+      const t = cartTotals();
+      $("#sum").textContent = fmt(t.sum);
+      $("#disc").textContent = "-"+fmt(t.promo);
+      $("#ship").textContent = fmt(t.ship);
+      $("#grand").textContent = fmt(t.grand);
+    }
+
+    // ====== UI HANDLERS ======
+    // Search debounce
+    let timer=null;
+    $("#q").addEventListener("input", (e)=>{
+      clearTimeout(timer); timer = setTimeout(()=>{ state.q = e.target.value; render() }, 180);
+    });
+    $("#cat").onchange = e=>{ state.cat = e.target.value; render() }
+    $("#sort").onchange = e=>{ state.sort = e.target.value; render() }
+    $("#minP").onchange = e=>{ state.minP = e.target.value? parseInt(e.target.value):null; render() }
+    $("#maxP").onchange = e=>{ state.maxP = e.target.value? parseInt(e.target.value):null; render() }
+    $("#clear").onclick = ()=>{
+      state.q=""; $("#q").value="";
+      state.cat=""; $("#cat").value="";
+      state.sort="recommend"; $("#sort").value="recommend";
+      state.minP = state.maxP = null; $("#minP").value=""; $("#maxP").value="";
+      state.tags.clear(); $all(".pill").forEach(p=>p.classList.remove("active"));
+      render();
+    };
+    $all(".pill").forEach(p=>{
+      p.onclick = ()=>{
+        const tag = p.getAttribute("data-tag");
+        if(state.tags.has(tag)){ state.tags.delete(tag); p.classList.remove("active") }
+        else { state.tags.add(tag); p.classList.add("active") }
+        render();
+      }
+    });
+
+    // Cart open/close
+    const drawer = $("#cart");
+    const openCart = ()=> drawer.classList.add("open");
+    const closeCart = ()=> drawer.classList.remove("open");
+    $("#open-cart").onclick = openCart;
+    $("#close-cart").onclick = closeCart;
+
+    // Promo
+    $("#apply-promo").onclick = ()=> updateCartUI();
+
+    // Checkout (เดโม)
+    $("#checkout").onclick = ()=>{
+      const items = cartItems();
+      if(!items.length){ alert("ตะกร้าสินค้าว่างเปล่า"); return }
+      const lines = items.map(it=>`• ${it.product.name} x ${it.qty} = ${fmt(it.price*it.qty)}`).join("\n");
+      const t = cartTotals();
+      alert(`คำสั่งซื้อ (เดโม)\n\n${lines}\n\nรวมสินค้า: ${fmt(t.sum)}\nส่วนลด: -${fmt(t.promo)}\nจัดส่ง: ${fmt(t.ship)}\nรวมสุทธิ: ${fmt(t.grand)}\n\n(ตัวอย่างเท่านั้น คุณสามารถเชื่อมต่อการชำระเงินจริงได้ภายหลัง)`);
+    };
+
+    // ====== QUIZ ======
+    const quiz = $("#quiz");
+    $("#btn-quiz").onclick = ()=> openModal("#quiz");
+    $all("[data-close]").forEach(b=> b.onclick = ()=> closeModal(b.getAttribute("data-close")));
+    $("#quiz-go").onclick = ()=>{
+      const skin = $('input[name="skin"]:checked')?.value;
+      const scent = $('input[name="scent"]:checked')?.value;
+      const focus = $('input[name="focus"]:checked')?.value;
+      const res = PRODUCTS.filter(p=>
+        (!skin || p.skin.includes(skin)) &&
+        (!scent || p.scent===scent) &&
+        (!focus || (p.focus||[]).includes(focus))
+      ).sort((a,b)=>b.rating-a.rating).slice(0,4);
+      const box = $("#quiz-result");
+      if(!res.length){ box.innerHTML = `<div class="empty">ยังไม่พบที่ตรงใจ ลองเปลี่ยนตัวเลือกดูนะคะ</div>`; return }
+      box.innerHTML = `
+        <div style="margin-bottom:8px">คำแนะนำสำหรับคุณ:</div>
+        <div class="grid" style="gap:10px">
+          ${res.map(p=>`
+            <div class="card" style="grid-column:span 6">
+              <div class="img" style="--swatch:${p.swatch}"><div class="bottle"></div></div>
+              <div class="body">
+                <div class="name">${p.name}</div>
+                <div class="meta">${p.category} • ${p.volume_ml} ml</div>
+                <div class="price">${fmt(p.price)}</div>
+                <button class="btn add" data-add="${p.id}">เพิ่มลงตะกร้า</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      bindCards();
+    };
+
+    function openModal(sel){ $(sel).classList.add("open") }
+    function closeModal(sel){ $(sel).classList.remove("open") }
+
+    // ====== INIT ======
+    (function init(){
+      render(); updateCartUI();
+      document.title = STORE_NAME + " — ผู้ช่วยขายผลิตภัณฑ์ทำความสะอาดผิวกายผู้หญิง";
+    })();
+  </script>
+</body>
+</html>
